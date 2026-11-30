@@ -106,7 +106,7 @@ Microbenchmarking \texttt{AllReduce} payloads from $0.1\text{ MB}$ to $500\text{
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\columnwidth]{Figure_5_bandwidth_sensitivity.png}
+\includegraphics[width=0.98\columnwidth]{Figure_5_bandwidth_sensitivity.png}
 \caption{Fast Ethernet interconnect profiling: collective AllReduce effective bandwidth and collective transfer latency across payload sizes.}
 \label{fig:fig5}
 \end{figure}
@@ -144,14 +144,14 @@ Whisper-Tiny & 2N ($K=64$) & 106.385 & $\mathbf{4.81 \pm 0.01\text{ clips/s}}$ &
 
 \begin{figure*}[t!]
 \centering
-\includegraphics[width=\textwidth]{Figure_1_throughput_vs_accumulation.png}
+\includegraphics[width=0.98\textwidth,height=2.3in,keepaspectratio]{Figure_1_throughput_vs_accumulation.png}
 \caption{Tri-modal training throughput vs. gradient accumulation steps ($K$) for ResNet-18 (a), GPT-2 Small (b), and Whisper-Tiny (c), showing crossover points exceeding single-node performance.}
 \label{fig:fig1}
 \end{figure*}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\columnwidth]{Figure_2_single_vs_distributed_scaling.png}
+\includegraphics[width=0.98\columnwidth]{Figure_2_single_vs_distributed_scaling.png}
 \caption{Distributed speedup ratio $S_2$ (a) and weak-scaling efficiency $E_2$ (b) as a function of accumulation factor $K$.}
 \label{fig:fig2}
 \end{figure}
@@ -161,7 +161,7 @@ Figure~\ref{fig:fig3} decomposes step time into compute and blocking \texttt{All
 
 \begin{figure*}[t!]
 \centering
-\includegraphics[width=\textwidth]{Figure_3_compute_vs_communication_breakdown.png}
+\includegraphics[width=0.98\textwidth,height=2.8in,keepaspectratio]{Figure_3_compute_vs_communication_breakdown.png}
 \caption{Tri-modal step-time decomposition (a--c) illustrating invariant AllReduce overhead alongside growing compute, and compute-to-communication ratio $\Gamma$ (d) exceeding parity.}
 \label{fig:fig3}
 \end{figure*}
@@ -174,21 +174,21 @@ Figure~\ref{fig:fig4} verifies stable training at $K=4$: CIFAR-10 loss drops $1.
 
 \begin{figure*}[t!]
 \centering
-\includegraphics[width=\textwidth]{Figure_4_training_convergence_comparison.png}
+\includegraphics[width=0.98\textwidth,height=2.2in,keepaspectratio]{Figure_4_training_convergence_comparison.png}
 \caption{Short-horizon distributed convergence at $K=4$ across CIFAR-10 (a), WikiText-2 (b), and Google Speech Commands (c).}
 \label{fig:fig4}
-\end{figure}
+\end{figure*}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\columnwidth]{Figure_6_system_telemetry_timeline.png}
+\includegraphics[width=0.98\columnwidth]{Figure_6_system_telemetry_timeline.png}
 \caption{18.4-hour continuous 1~Hz hardware telemetry during Vision and LLM campaigns (66{,}180 records, zero swap paging).}
 \label{fig:fig6}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\columnwidth]{Figure_6b_voice_telemetry_timeline.png}
+\includegraphics[width=0.98\columnwidth]{Figure_6b_voice_telemetry_timeline.png}
 \caption{3.6-hour continuous 1~Hz telemetry during Whisper-Tiny Speech campaign (12{,}879 records, $4.83\text{ GB}$ peak memory, zero swap paging).}
 \label{fig:fig6b}
 \end{figure}
