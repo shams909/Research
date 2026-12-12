@@ -197,6 +197,7 @@ def run_benchmark(
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--single-only", action="store_true", help="Run 1-node baseline only")
+    parser.add_argument("--backend", default="nccl", choices=["nccl", "gloo"], help="Distributed backend")
     parser.add_argument("--out-csv", default="results/reality_check_summary.csv")
     args = parser.parse_args()
 
@@ -204,7 +205,7 @@ def main():
     distributed = not args.single_only
 
     if distributed:
-        dist.init_process_group(backend="nccl")
+        dist.init_process_group(backend=args.backend)
         rank = dist.get_rank()
         world_size = dist.get_world_size()
     else:
