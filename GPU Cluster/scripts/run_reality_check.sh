@@ -34,10 +34,10 @@ if [[ "$ROLE" == "master" ]]; then
     echo "============================================================" | tee -a "$LOG_FILE"
     echo "2) Starting 2-Node NCCL Reality Check (Master Rank 0)" | tee -a "$LOG_FILE"
     echo "============================================================" | tee -a "$LOG_FILE"
-    torchrun --nproc_per_node=1 --nnodes=2 --node_rank=0 --master_addr="$MASTER_IP" --master_port="$PORT" "$REPO_DIR/src/reality_check.py" --out-csv "$REPO_DIR/results/reality_check_summary.csv" 2>&1 | tee -a "$LOG_FILE"
+    python3 -m torch.distributed.run --nproc_per_node=1 --nnodes=2 --node_rank=0 --master_addr="$MASTER_IP" --master_port="$PORT" "$REPO_DIR/src/reality_check.py" --out-csv "$REPO_DIR/results/reality_check_summary.csv" 2>&1 | tee -a "$LOG_FILE"
 else
     echo "============================================================" | tee -a "$LOG_FILE"
     echo "Starting 2-Node NCCL Reality Check (Worker Rank 1 -> $MASTER_IP)" | tee -a "$LOG_FILE"
     echo "============================================================" | tee -a "$LOG_FILE"
-    torchrun --nproc_per_node=1 --nnodes=2 --node_rank=1 --master_addr="$MASTER_IP" --master_port="$PORT" "$REPO_DIR/src/reality_check.py" --out-csv "$REPO_DIR/results/reality_check_summary.csv" 2>&1 | tee -a "$LOG_FILE"
+    python3 -m torch.distributed.run --nproc_per_node=1 --nnodes=2 --node_rank=1 --master_addr="$MASTER_IP" --master_port="$PORT" "$REPO_DIR/src/reality_check.py" --out-csv "$REPO_DIR/results/reality_check_summary.csv" 2>&1 | tee -a "$LOG_FILE"
 fi
