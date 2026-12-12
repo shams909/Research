@@ -22,7 +22,10 @@ LOG_FILE="$REPO_DIR/results/logs/${ROLE}_$(date +%Y%m%d_%H%M%S).log"
 
 export NCCL_SOCKET_IFNAME="$IFACE"
 export GLOO_SOCKET_IFNAME="$IFACE"
-export NCCL_DEBUG=WARN
+export TP_SOCKET_IFNAME="$IFACE"
+export NCCL_IB_DISABLE=1
+export NCCL_DEBUG="${NCCL_DEBUG:-INFO}"
+export PYTHONUNBUFFERED=1
 
 if [[ "$ROLE" == "master" ]]; then
     echo "============================================================" | tee -a "$LOG_FILE"
